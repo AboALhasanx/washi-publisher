@@ -1,7 +1,12 @@
+<p align="center">
+  <img src="public/washi-logo.svg" alt="Washi logo" width="88">
+</p>
+
 # Washi 0.5 — Educational Content Publisher
 
-> **Local-first Arabic/RTL educational chapter publishing engine.**  
-> Transforms structured Markdown manuscripts into **immutable, traceable educational packages**: deterministic AST $\rightarrow$ Takumi vector PDF $\rightarrow$ SHA-256 sealed publication packages $\rightarrow$ platform consumer read models (concepts, flashcards, review questions).
+> **Local-first Arabic/RTL publishing for educational content.**
+>
+> Turns structured Markdown manuscripts into traceable publication packages with deterministic PDFs, SHA-256 integrity checks, and consumer-ready study material.
 
 ---
 
@@ -33,7 +38,7 @@ AI Manuscript ──► Frontmatter Gate ──► Washi Core ──► Takumi P
 - **Source Provenance at Block Level**: Every claim and concept links back to original lecture notes or textbooks (`<!-- source: Doc.pdf p.N -->`).
 - **Deterministic Takumi PDF**: Native Arabic right-to-left layout, typography, MathJax formulas, and light syntax cards.
 - **Append-Only History & Sealed Packages**: Publishing freezes `content.md`, `document.pdf`, and `manifest.json` with cryptographic SHA-256 checksums.
-- **Zero Hallucination Platform Ingestion**: Emits structured DocumentAST and app-content (terms, definitions, flashcards, review questions) directly derived from the authored text.
+- **Traceable Platform Ingestion**: Emits structured DocumentAST and app content (terms, definitions, flashcards, review questions) derived from the authored text.
 
 ---
 
@@ -81,8 +86,8 @@ All interfaces invoke the exact same Washi domain primitives in `lib/*` directly
 
 ### Installation
 ```bash
-git clone https://github.com/AboALhasanx/washi.git
-cd washi
+git clone https://github.com/AboALhasanx/washi-publisher.git
+cd washi-publisher
 npm install
 ```
 
