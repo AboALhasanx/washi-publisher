@@ -25,14 +25,18 @@ const { ast } = parseMarkdown(sampleMarkdown());
 const documentAst = buildDocumentAst(ast);
 const appContent = buildAppContent(ast);
 
-/** Compare against the stored snapshot; write it on first run or when asked. */
+/** Compare against the stored snapshot; update it only when explicitly requested. */
 function assertGolden(actual) {
   const normalized = normalize(actual);
-  if (process.env.UPDATE_GOLDEN === "1" || !fs.existsSync(GOLDEN)) {
+  if (process.env.UPDATE_GOLDEN === "1") {
     fs.mkdirSync(path.dirname(GOLDEN), { recursive: true });
     fs.writeFileSync(GOLDEN, JSON.stringify(normalized, null, 2), "utf8");
     return;
   }
+  assert.ok(
+    fs.existsSync(GOLDEN),
+    "golden snapshot missing — restore it or explicitly run UPDATE_GOLDEN=1 npm test"
+  );
   const expected = JSON.parse(fs.readFileSync(GOLDEN, "utf8"));
   assert.deepEqual(
     normalized,
